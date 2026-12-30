@@ -1,0 +1,62 @@
+#function 1:-
+def calculate_average(marks):                                   #Defines the function calculate_average(marks) for calculating average of marks with parameter marks.
+    sum=0                                                       #Initialize the variable sum to 0
+    global average                                              #Making the variable average to global for accessing it inside and outside the function.                                      
+    for i in marks:                                             
+        sum=sum+int(i)                                          #In each iteration the marks will get summed up (here,the list marks is converted to integer before performing addition operation) and stored in variable sum.Eg: sum=55+45+67+78+99=344                                                   #Iteration will perform 5 times
+    average=sum/5                                               #Calculates the average of sum(Eg:average=344/5=68.8)
+    print("Average Marks: ",average)
+
+#function 2:-
+def get_grade(average):                                         #Defines the function get_grade(average) for getting grade.The calculated average mark can be retrieved from the above function, since we used average variable as global. 
+    if average >= 90:                                           #Each if elif loop calculates the grade by checking the given conditions and prints the results
+        print("Grade: A")
+    elif 80 <= average and average < 90:
+        print("Grade: B")
+    elif 70 <= average and average < 80:
+        print("Grade: C")
+    elif 60 <= average and average < 70:
+        print("Grade: D")
+    elif average < 60:
+        print("Grade: F")
+
+#Main block:-
+print("Student Grade Management System")
+print("--------------------------------")
+print("Enter marks for 5 subjects:")       
+marks=[]                                                        #Creates an empty list variable-marks
+c=1                                                             #Sets count initial value as 1
+while c<=5:                                                     #condition is true until c=6
+     try:                                                       #try and except statements used to catch any unwanted error in the program
+        m=input()                                               #Input 5 marks eg: 55 45 67 78 99 which will be assigned to variable m through each iteration.
+        if int(m)<0 or int(m)>100:                              #checkes whether the given i/p is within 0 & 100
+            print("Error! Number should be between 0 and 100")  #If not(i.e.,if m=-1 or 101),then an error msg will showup & we need to re-enter the i/p from that iteration onwards
+            if c==1:                                            #if-elif loop for checking from which iteration error occured using the value of count and begin from there.
+                print(f"Enter the {c}st number")
+            elif c==2:
+                print(f"Enter the {c}nd number")
+            elif c==3:
+                print(f"Enter the {c}rd number")
+            elif c==4:
+                print(f"Enter the {c}th number")
+            else:
+                print(f"Enter the {c}th number")                                                           
+        else: 
+            marks.append(m)                                     #The variable coming as i/p to m will get append to another called marks
+            c=c+1                                               #Count will increment by 1
+     except:
+        print("Error,Invalid Input")                            #If any unexpected i/p received(eg:i/p:str instead of int) Try&Except will handle the error and shows the error msg and continue the program from the iteration where error occured as we did before using if-elif loop and count value.
+        if c==1:
+            print(f"Enter the {c}st number")
+        elif c==2:
+            print(f"Enter the {c}nd number")
+        elif c==3:
+            print(f"Enter the {c}rd number")
+        elif c==4:
+            print(f"Enter the {c}th number")
+        else:
+            print(f"Enter the {c}th number")
+
+#Calling function
+calculate_average(marks)                                        #Calls the functions with the parameters mentioned inside the brackets.Eg: calculate_average(marks) has the fun name calculate_average() with parameter marks
+get_grade(average)                                              #get_grade(average)-function name is get_grade() with parameter-average
